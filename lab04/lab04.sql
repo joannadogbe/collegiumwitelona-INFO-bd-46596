@@ -34,10 +34,29 @@ HAVING COUNT(produkty.id) > 5
 ORDER BY liczba_produktow;
 
 -- Zadanie 5 --
+-- brak produktów, które nigdy nie były zamówione
 
-
+SELECT produkty.id, produkty.nazwa 
+FROM produkty
+LEFT JOIN pozycje_zamowien ON produkty.id = pozycje_zamowien.produkt_id
+WHERE pozycje_zamowien.zamowienie_id IS NULL;
 
 -- Zadanie 6 --
+
+SELECT status, COUNT(zamowienia.id) AS liczba_zamowien
+FROM zamowienia
+GROUP BY status;
+
+-- Zadanie 7 --
+
+SELECT pracownicy.id, pracownicy.imie, pracownicy.nazwisko, COUNT(zamowienia.id) AS calkowita_liczba_obsluzonych_zamowien
+FROM zamowienia
+INNER JOIN pracownicy
+ON zamowienia.pracownik_id = pracownicy.id
+GROUP BY pracownicy.id
+ORDER BY COUNT(zamowienia.id) DESC
+LIMIT 1;
+
 -- Zadanie 8 --
 -- Zadanie 9 --
 -- Zadanie 10 --
