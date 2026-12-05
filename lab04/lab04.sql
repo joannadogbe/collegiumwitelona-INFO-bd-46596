@@ -24,7 +24,19 @@ ORDER BY suma_wydanej_kwoty DESC NULLS LAST
 LIMIT 5;
 
 -- Zadanie 4 --
+
+SELECT kategorie.id, kategorie.nazwa, COUNT(produkty.id) AS liczba_produktow
+FROM kategorie
+INNER JOIN produkty
+ON kategorie.id = produkty.kategoria_id
+GROUP BY kategorie.id
+HAVING COUNT(produkty.id) > 5
+ORDER BY liczba_produktow;
+
 -- Zadanie 5 --
+
+
+
 -- Zadanie 6 --
 -- Zadanie 8 --
 -- Zadanie 9 --
