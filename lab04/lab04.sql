@@ -122,3 +122,12 @@ HAVING COUNT(zamowienia.id) < (
 );
 
 -- Zadanie 14 --
+
+SELECT produkty.id, produkty.nazwa, COUNT(pozycje_zamowien.id) AS kupiono
+FROM produkty
+INNER JOIN pozycje_zamowien ON produkty.id = pozycje_zamowien.produkt_id
+GROUP BY produkty.id
+ORDER BY kupiono DESC
+LIMIT 3;
+
+
