@@ -58,9 +58,47 @@ ORDER BY COUNT(zamowienia.id) DESC
 LIMIT 1;
 
 -- Zadanie 8 --
+
+SELECT klienci.id, klienci.imie, klienci.nazwisko, COUNT(zamowienia.id) AS liczba_zamowien
+FROM klienci
+LEFT JOIN zamowienia
+ON klienci.id = zamowienia.klient_id
+GROUP BY klienci.id
+ORDER BY liczba_zamowien;
+
 -- Zadanie 9 --
+
+SELECT kategorie.nazwa, SUM(pozycje_zamowien.ilosc * pozycje_zamowien.cena_jednostkowa) AS laczna_wartosc_sprzedazy
+FROM kategorie
+LEFT JOIN produkty ON kategorie.id = produkty.kategoria_id
+LEFT JOIN pozycje_zamowien ON produkty.id = pozycje_zamowien.produkt_id
+GROUP BY kategorie.nazwa
+ORDER BY laczna_wartosc_sprzedazy DESC 
+LIMIT 5;
+
 -- Zadanie 10 --
+
+SELECT kategorie.nazwa, produkty.nazwa, produkty.cena
+FROM kategorie
+INNER JOIN produkty ON kategorie.id = produkty.kategoria_id
+WHERE produkty.cena > (SELECT AVG(cena) FROM produkty WHERE produkty.kategoria_id = kategorie.id)
+ORDER BY kategorie.nazwa;
+
 -- Zadanie 11 --
+
+SELECT klienci.id, klienci.imie, klienci.nazwisko, zamowienia.id
+FROM klienci
+LEFT JOIN zamowienia ON klienci.id = zamowienia.klient_id
+WHERE zamowienia.id IS NULL
+
 -- Zadanie 12--
+
+SELECT kategorie.nazwa, SUM(pozycje_zamowien.ilosc) AS liczba_sprzedanych_sztuk
+FROM kategorie 
+LEFT JOIN produkty ON kategorie.id = produkty.kategoria_id
+LEFT JOIN pozycje_zamowien ON produkty.id = pozycje_zamowien.produkt_id
+GROUP BY kategorie.nazwa
+ORDER BY kategorie.nazwa;
+
 -- Zadanie 13 --
 -- Zadanie 14 --
