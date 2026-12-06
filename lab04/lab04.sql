@@ -101,4 +101,24 @@ GROUP BY kategorie.nazwa
 ORDER BY kategorie.nazwa;
 
 -- Zadanie 13 --
+
+SELECT pracownicy.id, pracownicy.imie, pracownicy.nazwisko, COUNT(zamowienia.id) AS liczba_zamowien
+FROM pracownicy
+LEFT JOIN zamowienia ON pracownicy.id = zamowienia.pracownik_id
+GROUP BY pracownicy.id
+-- filtruje główne zapytanie (powyżej) wg poniższego warunku
+HAVING COUNT(zamowienia.id) < (
+	-- liczy średnią liczbę zamówień z kolumny/tabeli stworzonej przez podzapytanie
+    SELECT AVG(liczba_zamowien)
+    FROM (
+	--  ilość zamoweń na pracownika
+        SELECT COUNT(zamowienia.id) AS liczba_zamowien
+        FROM pracownicy
+		-- pracownik <-- zamówienie, które obsługuje pracownik
+        LEFT JOIN zamowienia ON pracownicy.id = zamowienia.pracownik_id
+        GROUP BY pracownicy.id
+		-- alias after subquery needed
+    ) podzapytanie
+);
+
 -- Zadanie 14 --
