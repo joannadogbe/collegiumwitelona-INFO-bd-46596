@@ -1,5 +1,5 @@
 # collegiumwitelona-INFO-bazydanych
-school projects
+university projects
 
 # SQL Families Reference
 
