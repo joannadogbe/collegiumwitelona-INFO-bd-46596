@@ -1,0 +1,8 @@
+"id","data_zwrotu","nazwa","ilosc","powod","status"
+1,"2026-12-24","Krzeslo biurowe 95",1,"Uszkodzone opakowanie","zaakceptowany"
+1,"2026-12-24","Termos stalowy 123",1,"Uszkodzone opakowanie","zaakceptowany"
+2,"2026-12-26","Krzeslo biurowe 98",1,"Nie taki rozmiar","w trakcie"
+3,"2026-12-27","Sluchawki 101",1,"Przyszedl inny model","zgloszony"
+4,"2026-12-19","Lodowka 125",1,"Rozmyslilem sie","odrzucony"
+5,"2026-12-28","Dysk SSD 44",2,"Nie dziala po uruchomieniu","zgloszony"
+6,"2026-12-22","Ladowarka USB-C 113",1,"Brak akcesorium","zaakceptowany"
